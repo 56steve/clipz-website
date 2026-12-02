@@ -1,12 +1,15 @@
 /**
- * Canonical origin of this site. Set NEXT_PUBLIC_SITE_URL in the hosting
- * environment (for example https://clipz.studio) once a custom domain is
- * connected; until then the Vercel URL is used so canonical links, the sitemap
- * and social cards always point at a host that really serves this site.
+ * Canonical origin of this site. clipz.online redirects to www.clipz.online on
+ * Vercel, so the www host is the one that actually serves pages and is the one
+ * search engines should index. Override with NEXT_PUBLIC_SITE_URL if the
+ * primary domain ever changes.
  */
 export const SITE_URL: string = (
-  process.env.NEXT_PUBLIC_SITE_URL ?? "https://clippz.vercel.app"
+  process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.clipz.online"
 ).replace(/\/+$/, "");
+
+/** Old default host. Still serves the site, so it is 301-redirected to SITE_URL. */
+export const LEGACY_HOST = "clippz.vercel.app";
 
 /** Latest published desktop release shown across the site. */
 export const APP_VERSION = "0.1.4";

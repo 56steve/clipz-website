@@ -14,6 +14,8 @@ const COLS: { title: string; links: { label: string; href: string }[] }[] = [
       { label: "How it works", href: "/#how" },
       { label: "Security", href: "/#security" },
       { label: "Shortcuts", href: "/#shortcuts" },
+      { label: "FAQ", href: "/#faq" },
+      { label: "Windows clipboard history guide", href: "/windows-clipboard-history" },
       { label: "Download", href: "/#download" },
       { label: "Changelog", href: "/changelog" },
       { label: "Privacy Policy", href: "/privacy" },
