@@ -49,8 +49,8 @@ export function Hero() {
 
           <Reveal onLoad delay={1.8} y={18}>
             <p className="mx-auto mt-6 max-w-lg text-pretty text-[1.125rem] leading-[1.56] text-muted">
-              Everything you copy, captured, searchable and encrypted. For
-              Windows and macOS.
+              Clipz is a free clipboard manager for Windows and macOS.
+              Everything you copy is captured, searchable and encrypted.
             </p>
           </Reveal>
 

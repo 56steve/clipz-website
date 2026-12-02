@@ -19,9 +19,10 @@ const jetbrains = JetBrains_Mono({
   display: "swap",
 });
 
-const SITE_TITLE = "Clipz — Notch Clipboard Manager for Windows & macOS";
+const SITE_TITLE = "Clipz — Clipboard Manager for Windows & macOS";
+// Kept under ~160 characters so Google shows it in full.
 const SITE_DESCRIPTION =
-  "Clipz is a fast, privacy-first clipboard manager for Windows and macOS that lives in a floating notch at the top of your screen. On-device OCR, instant full-text search, clip reminders, and encryption for sensitive clips.";
+  "Free clipboard manager for Windows with instant search, on-device OCR, reminders and encryption. A notch-style clipboard history that stays 100% on your PC.";
 const SOCIAL_DESCRIPTION =
   "A floating notch clipboard manager for Windows and macOS with real-time capture, instant search, timed clip reminders, and encrypted sensitive data.";
 
@@ -55,19 +56,34 @@ export const metadata: Metadata = {
     "copy paste manager",
     "paste history",
   ],
-  authors: [{ name: "Clipz" }],
+  authors: [{ name: "Clipz", url: SITE_URL }],
+  applicationName: "Clipz",
+  category: "technology",
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 },
+  },
+  verification: {
+    // Paste the token from Google Search Console / Bing Webmaster Tools here.
+    google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION,
+    other: process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION
+      ? { "msvalidate.01": process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION }
+      : undefined,
+  },
   openGraph: {
     type: "website",
     url: SITE_URL,
     title: SITE_TITLE,
     description: SOCIAL_DESCRIPTION,
     siteName: "Clipz",
+    locale: "en_US",
     images: [
       {
-        url: "/clipz-website.png",
+        url: "/og.png",
         width: 1200,
         height: 630,
-        alt: "Clipz - notch clipboard manager for Windows and macOS",
+        alt: "Clipz clipboard manager showing searchable clipboard history in a floating notch",
       },
     ],
   },
@@ -75,7 +91,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: SITE_TITLE,
     description: SOCIAL_DESCRIPTION,
-    images: ["/clipz-website.png"],
+    images: ["/og.png"],
   },
 };
 
@@ -86,30 +102,56 @@ export const viewport: Viewport = {
 
 const jsonLd = {
   "@context": "https://schema.org",
-  "@type": "SoftwareApplication",
-  name: "Clipz",
-  operatingSystem: "Windows 10, Windows 11, macOS",
-  applicationCategory: "UtilitiesApplication",
-  description: SITE_DESCRIPTION,
-  offers: {
-    "@type": "Offer",
-    price: "0",
-    priceCurrency: "USD",
-  },
-  featureList: [
-    "Dynamic Island floating notch interface",
-    "On-device OCR image-to-text extraction",
-    "Sub-millisecond SQLite FTS5 search",
-    "Timed clip reminders",
-    "Smart categories and favorites",
-    "Local encryption for sensitive clips (DPAPI on Windows, AES-256-GCM on macOS)",
-    "Zero telemetry & 100% local-first",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": `${SITE_URL}/#organization`,
+      name: "Clipz",
+      url: SITE_URL,
+      logo: `${SITE_URL}/app-icon.png`,
+      sameAs: [GITHUB_URL, STORE_URL],
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${SITE_URL}/#website`,
+      url: SITE_URL,
+      name: "Clipz",
+      description: SITE_DESCRIPTION,
+      publisher: { "@id": `${SITE_URL}/#organization` },
+      inLanguage: "en",
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": `${SITE_URL}/#software`,
+      name: "Clipz",
+      url: SITE_URL,
+      image: `${SITE_URL}/og.png`,
+      screenshot: `${SITE_URL}/screenshots/drawer.png`,
+      operatingSystem: "Windows 10, Windows 11, macOS",
+      applicationCategory: "UtilitiesApplication",
+      description: SITE_DESCRIPTION,
+      offers: {
+        "@type": "Offer",
+        price: "0",
+        priceCurrency: "USD",
+      },
+      featureList: [
+        "Dynamic Island floating notch interface",
+        "On-device OCR image-to-text extraction",
+        "Sub-millisecond SQLite FTS5 search",
+        "Timed clip reminders",
+        "Smart categories and favorites",
+        "Local encryption for sensitive clips (DPAPI on Windows, AES-256-GCM on macOS)",
+        "Zero telemetry & 100% local-first",
+      ],
+      downloadUrl: STORE_URL,
+      installUrl: STORE_URL,
+      sameAs: [STORE_URL, GITHUB_URL],
+      softwareVersion: APP_VERSION,
+      license: "https://opensource.org/licenses/MIT",
+      publisher: { "@id": `${SITE_URL}/#organization` },
+    },
   ],
-  downloadUrl: STORE_URL,
-  installUrl: STORE_URL,
-  sameAs: [STORE_URL, GITHUB_URL],
-  softwareVersion: APP_VERSION,
-  license: "https://opensource.org/licenses/MIT",
 };
 
 export default function RootLayout({
