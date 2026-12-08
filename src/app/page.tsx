@@ -6,6 +6,7 @@ import { SecuritySection } from "@/components/SecuritySection";
 import { ShortcutSheet } from "@/components/ShortcutSheet";
 import { FAQ } from "@/components/FAQ";
 import { FinalCTA } from "@/components/FinalCTA";
+import { FeedbackSection } from "@/components/FeedbackSection";
 import { Footer } from "@/components/Footer";
 import { FAQS } from "@/lib/faq";
 
@@ -35,6 +36,14 @@ export default function Home() {
         <ShortcutSheet />
         <FAQ />
         <FinalCTA />
+        <section
+          id="feedback"
+          className="border-t border-[var(--border)] section-pad"
+        >
+          <div className="container-page">
+            <FeedbackSection headingLevel="h2" />
+          </div>
+        </section>
       </main>
       <Footer />
     </>

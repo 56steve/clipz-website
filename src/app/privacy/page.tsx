@@ -18,7 +18,7 @@ export default function PrivacyPage() {
             Privacy Policy
           </h1>
           <p className="mt-4 font-mono text-[0.78rem] text-faint">
-            Last updated: November 19, 2026
+            Last updated: December 8, 2026
           </p>
 
           <div className="mt-10 space-y-10 text-[1.025rem] leading-relaxed text-muted">
@@ -68,6 +68,9 @@ export default function PrivacyPage() {
                 </li>
                 <li>
                   <strong className="text-text">Microsoft Store badge:</strong> the &quot;Get it from Microsoft&quot; badge is loaded from get.microsoft.com, so Microsoft receives standard request data such as your IP address and browser details when it loads, under Microsoft&apos;s privacy statement.
+                </li>
+                <li>
+                  <strong className="text-text">Feedback form:</strong> if you send feedback, your message and the email address you choose to give are delivered to our inbox through Resend, an email provider. We use them only to read your feedback and reply. Your IP address is held briefly in memory to limit spam.
                 </li>
                 <li>
                   <strong className="text-text">Chat widget:</strong> a support chat widget from OyeChats is loaded from cdn.oyechats.com. If you use it, the messages you send, and technical data such as your IP address, are processed by that provider under its own privacy policy. Do not type passwords or other sensitive information into it.
