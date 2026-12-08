@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
+import { ReleaseArt, type ReleaseArtKind } from "@/components/ReleaseArt";
 
 export const metadata: Metadata = {
   title: "Changelog",
@@ -8,78 +9,94 @@ export const metadata: Metadata = {
   description: "Release notes and version history for Clipz.",
 };
 
-const RELEASES = [
+interface Release {
+  version: string;
+  /** ISO date, used for the machine-readable <time> value. */
+  isoDate: string;
+  date: string;
+  type: "Feature release" | "Improvements" | "First release";
+  title: string;
+  summary: string;
+  art: { kind: ReleaseArtKind; headline: string; blurb: string };
+  changes: string[];
+}
+
+/** Matches the published releases at github.com/56steve/clipz/releases. */
+const RELEASES: Release[] = [
   {
     version: "v0.1.4",
-    date: "August 26, 2026",
-    badge: "Latest",
-    summary: "On-device OCR engine, clip favorites, and Win32 performance enhancements.",
+    isoDate: "2026-09-23",
+    date: "Sep 23, 2026",
+    type: "Improvements",
+    title: "A much faster start",
+    summary: "Clipz now opens quickly, even with a large history behind it.",
+    art: {
+      kind: "speed",
+      headline: "Opens in seconds",
+      blurb: "Image clips load as small previews until you need the original.",
+    },
     changes: [
-      {
-        tag: "Feature",
-        color: "text-violet border-violet/20 bg-violet/10",
-        items: [
-          "Added on-device OCR engine for instant text extraction from copied screenshots and images.",
-          "Added Star Favorites tab to keep key snippets and credentials permanently pinned.",
-          "Indexed OCR extracted text inside SQLite FTS5 for sub-millisecond full-text search.",
-        ],
-      },
-      {
-        tag: "Improvement",
-        color: "text-cyan border-cyan/20 bg-cyan/10",
-        items: [
-          "Optimized Win32 clipboard format listener CPU consumption to under 1% idle.",
-          "Reduced Dynamic Island notch expand animation latency down to 12ms.",
-          "Improved category auto-classifier precision for multi-line JSON and SQL queries.",
-        ],
-      },
-      {
-        tag: "Security",
-        color: "text-amber border-amber/20 bg-amber/10",
-        items: [
-          "Hardened DPAPI key derivation routines for user-scoped encrypted disk storage.",
-          "Guaranteed 60-second RAM zeroing for plaintext secret clips.",
-        ],
-      },
+      "Clipz no longer freezes at launch when your history is large.",
+      "Text recognition runs one image at a time and waits until you open the drawer.",
+      "The drawer no longer closes itself right after opening.",
     ],
   },
   {
-    version: "v2.0.0",
-    date: "August 10, 2026",
-    summary: "Complete Rust + Tauri v2 rewrite introducing the floating Dynamic Island notch UI.",
+    version: "v0.1.3",
+    isoDate: "2026-09-16",
+    date: "Sep 16, 2026",
+    type: "Feature release",
+    title: "Favorites and encrypted sensitive clips",
+    summary: "Star what matters, and keep secrets encrypted on your computer.",
+    art: {
+      kind: "security",
+      headline: "Secrets stay sealed",
+      blurb: "DPAPI on Windows, AES-256-GCM on macOS.",
+    },
     changes: [
-      {
-        tag: "Feature",
-        color: "text-violet border-violet/20 bg-violet/10",
-        items: [
-          "Redesigned desktop interface into a floating Dynamic Island notch positioned at the top of the display.",
-          "Migrated storage engine to SQLite FTS5 for zero-latency searching across 100,000+ clips.",
-          "Added custom clip reminders with timed desktop notifications.",
-        ],
-      },
-      {
-        tag: "Keyboard",
-        color: "text-emerald border-emerald/20 bg-emerald/10",
-        items: [
-          "Added Ctrl + Shift + V global shortcut to summon the notch instantly.",
-          "Added Ctrl + 1..9 shortcuts to quick-paste recent items.",
-        ],
-      },
+      "Star a clip to keep it at the top of your history.",
+      "Sensitive clips are now encrypted on disk.",
+      "More kinds of API keys and private keys are recognized, and commit hashes are no longer masked.",
+      "Pinning, deleting, reminders and paste counts now save correctly.",
+      "The Pinned filter now shows your pinned clips.",
     ],
   },
   {
-    version: "v1.9.0",
-    date: "July 2, 2026",
-    summary: "Initial desktop clip manager with local DPAPI protection.",
+    version: "v0.1.2",
+    isoDate: "2026-09-15",
+    date: "Sep 15, 2026",
+    type: "Feature release",
+    title: "Copy text straight from images",
+    summary: "Image clips show the text inside them, and the notch can be moved.",
+    art: {
+      kind: "ocr",
+      headline: "Words out of pictures",
+      blurb: "Recognized on your device, then copied with one click.",
+    },
     changes: [
-      {
-        tag: "Core",
-        color: "text-faint border-white/10 bg-white/5",
-        items: [
-          "Implemented local clipboard capture for text, links, and code snippets.",
-          "Added native Windows DPAPI encryption layer for private clip storage.",
-        ],
-      },
+      "Image clips show the text recognized in them, with a button to copy it.",
+      "Drag the notch to move it.",
+      "Screenshots are no longer captured over and over.",
+      "The notch is no longer cut off when it expands.",
+    ],
+  },
+  {
+    version: "v0.1.1",
+    isoDate: "2026-08-29",
+    date: "Aug 29, 2026",
+    type: "First release",
+    title: "Clipz arrives on Windows and macOS",
+    summary: "A clipboard history that lives in a notch at the top of your screen.",
+    art: {
+      kind: "launch",
+      headline: "Your clipboard, in the notch",
+      blurb: "Free, open source and stored only on your computer.",
+    },
+    changes: [
+      "A floating notch holding your clipboard history of text, links, code and images.",
+      "Instant search and on-device text recognition.",
+      "Reminders for clips you want to come back to.",
+      "Keyboard shortcuts you can change.",
     ],
   },
 ];
@@ -88,65 +105,60 @@ export default function ChangelogPage() {
   return (
     <>
       <Navbar />
-      <main className="container-page pb-24 pt-36 sm:pt-44">
-        <div className="mx-auto max-w-3xl">
-          <h1 className="text-4xl font-semibold tracking-tight text-text sm:text-5xl">
+      <main className="container-page pb-20 pt-32 sm:pt-40">
+        <header className="text-center">
+          <h1 className="text-[clamp(2.5rem,7vw,3.75rem)] font-semibold tracking-[-0.03em] text-text">
             Changelog
           </h1>
-          <p className="mt-3 text-pretty text-base text-muted">
-            New features, fixes, and performance updates shipped to Clipz.
+          <p className="mt-3 text-base text-muted">
+            The latest features and fixes in Clipz
           </p>
+        </header>
 
-          <div className="mt-12 space-y-16">
-            {RELEASES.map((rel) => (
-              <article
-                key={rel.version}
-                className="relative border-t border-[var(--border)] pt-8"
-              >
-                <div className="flex flex-wrap items-baseline justify-between gap-3">
-                  <div className="flex items-center gap-3">
-                    <h2 className="font-mono text-2xl font-semibold text-text">
-                      {rel.version}
-                    </h2>
-                    {rel.badge && (
-                      <span className="rounded-full border border-emerald/30 bg-emerald/10 px-2.5 py-0.5 font-mono text-[0.78rem] font-medium text-emerald">
-                        {rel.badge}
-                      </span>
-                    )}
-                  </div>
-                  <time className="font-mono text-[0.78rem] text-faint">
-                    {rel.date}
+        <div className="mx-auto mt-14 max-w-4xl">
+          {RELEASES.map((release, index) => (
+            <article
+              key={release.version}
+              id={release.version}
+              className="grid scroll-mt-28 md:grid-cols-[11rem_1fr]"
+            >
+              <div className="pb-4 md:pb-0 md:pr-6">
+                {/* Stays beside the release while its details scroll past. */}
+                <div className="flex flex-wrap items-center gap-3 md:sticky md:top-28 md:flex-col md:items-start md:gap-2.5">
+                  <span className="rounded-full border border-[var(--border-strong)] px-3 py-1 text-[0.75rem] font-medium text-text">
+                    {release.type}
+                  </span>
+                  <time
+                    dateTime={release.isoDate}
+                    className="text-[0.8125rem] text-muted"
+                  >
+                    {release.date}
                   </time>
+                  <span className="font-mono text-[0.8125rem] text-faint">
+                    {release.version}
+                    {index === 0 && (
+                      <span className="ml-2 text-emerald">Latest</span>
+                    )}
+                  </span>
                 </div>
+              </div>
 
-                <p className="mt-3 text-[0.98rem] leading-relaxed text-muted">
-                  {rel.summary}
+              <div className="pb-16 md:border-l md:border-[var(--border)] md:pl-8">
+                <ReleaseArt {...release.art} />
+                <h2 className="mt-6 text-balance text-[clamp(1.5rem,4vw,2rem)] font-semibold leading-[1.2] tracking-[-0.025em] text-text">
+                  {release.title}
+                </h2>
+                <p className="mt-2 text-[1rem] leading-relaxed text-muted">
+                  {release.summary}
                 </p>
-
-                <div className="mt-8 space-y-6">
-                  {rel.changes.map((grp) => (
-                    <div key={grp.tag} className="space-y-3">
-                      <span
-                        className={`inline-block rounded-md border px-2 py-0.5 font-mono text-[0.78rem] font-semibold uppercase tracking-wider ${grp.color}`}
-                      >
-                        {grp.tag}
-                      </span>
-                      <ul className="space-y-2 border-l border-[var(--border)] pl-4">
-                        {grp.items.map((item) => (
-                          <li
-                            key={item}
-                            className="text-sm leading-relaxed text-muted"
-                          >
-                            {item}
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
+                <ul className="mt-4 list-disc space-y-1.5 pl-5 text-[0.875rem] leading-relaxed text-muted marker:text-faint">
+                  {release.changes.map((change) => (
+                    <li key={change}>{change}</li>
                   ))}
-                </div>
-              </article>
-            ))}
-          </div>
+                </ul>
+              </div>
+            </article>
+          ))}
         </div>
       </main>
       <Footer />
